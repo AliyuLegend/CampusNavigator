@@ -193,7 +193,7 @@ public class MapsActivity extends AppCompatActivity implements
 //        fetchCurrentLocation();
 
         campusLocations.put("Main Gate (Parmanent Site)", new CampusLocation(
-                "Main Gate (Parmanent Site)",
+                "Main Gate (Parmanent Site.)",
                 new LatLng(12.000111, 8.479528),
                 "Main entrance",
                 R.drawable.main_g));
