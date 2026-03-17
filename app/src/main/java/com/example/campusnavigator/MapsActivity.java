@@ -1,5 +1,6 @@
 package com.example.campusnavigator;
 
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
@@ -7,7 +8,6 @@ import androidx.core.app.ActivityCompat;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.location.Location;
 import android.os.Bundle;
 import android.os.Handler;
@@ -32,7 +32,6 @@ import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
@@ -86,6 +85,9 @@ public class MapsActivity extends AppCompatActivity implements
     private static final int BLINK_INTERVAL = 500; // Blink every 500ms
     private long arrivalStartTime = 0;
     private boolean isNearDestination = false;
+
+//    private FusedLocationProviderClient fusedLocationClient;
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 1001;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -181,59 +183,145 @@ public class MapsActivity extends AppCompatActivity implements
         return view;
     }
 
+
+    // Call this in your onCreate() or onViewCreated()
     private void initializeCampusLocations() {
         campusLocations = new HashMap<>();
-        campusCenter = new LatLng(29.0150, 77.7650);
 
-        campusLocations.put("Main Gate", new CampusLocation(
-                "Main Gate",
-                new LatLng(29.0148, 77.7648),
+        // Remove hardcoded center — we'll get it from device location
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+//        fetchCurrentLocation();
+
+        campusLocations.put("Main Gate (Parmanent Site)", new CampusLocation(
+                "Main Gate (Parmanent Site)",
+                new LatLng(12.000111, 8.479528),
                 "Main entrance",
-                R.drawable.main_gate));
+                R.drawable.main_g));
 
-        campusLocations.put("Library", new CampusLocation(
-                "Library",
-                new LatLng(29.0152, 77.7652),
-                "Central Library",
-                R.drawable.library));
+        campusLocations.put("TETFund Normal Education Institution", new CampusLocation(
+                "TETFund Normal Education Institution",
+                new LatLng(12.006227, 8.478673),
+                "TETFund Normal Education Institution",
+                R.drawable.tetfund));
 
-        campusLocations.put("Cafeteria", new CampusLocation(
-                "Cafeteria",
-                new LatLng(29.0150, 77.7655),
-                "Student cafeteria",
-                R.drawable.cafeteria));
+        campusLocations.put("Muhammad Sanusi Theatre", new CampusLocation(
+                "Muhammad Sanusi Theatre",
+                new LatLng(12.003028, 8.481306),
+                "Muhammad Sanusi Theatre (MST A,B,C)",
+                R.drawable.m_sunusi));
 
-        campusLocations.put("Admin Block", new CampusLocation(
-                "Admin Block",
-                new LatLng(29.0154, 77.7650),
-                "Admin offices",
-                R.drawable.admin));
+        campusLocations.put("Central Mosque NUW", new CampusLocation(
+                "Central Mosque NUW",
+                new LatLng(12.020594, 8.495251),
+                "Central Mosque NUW",
+                R.drawable.central_mosque));
 
-        campusLocations.put("Engineering Block", new CampusLocation(
-                "Engineering Block",
-                new LatLng(29.0156, 77.7658),
-                "Engineering dept",
-                R.drawable.engineering));
+        campusLocations.put("Mukhtar Adnan Thaatre (MAT)", new CampusLocation(
+                "Mukhtar Adnan Theatre (MAT)",
+                new LatLng(12.003027, 8.481294),
+                "Mukhtar Adnan Theatre (MAT)",
+                R.drawable.muhammd_sunusi_th));
 
-        campusLocations.put("Hostel Block A", new CampusLocation(
-                "Hostel Block A",
-                new LatLng(29.0145, 77.7652),
-                "Student hostel",
-                R.drawable.hostel));
+        campusLocations.put("Security Office", new CampusLocation(
+                "Security Office",
+                new LatLng(12.00098, 8.28496),
+                "Security Office NWU",
+                R.drawable.secuity_office));
 
-        campusLocations.put("Sports Complex", new CampusLocation(
-                "Sports Complex",
-                new LatLng(29.0158, 77.7660),
-                "Sports facilities",
-                R.drawable.sports));
+        campusLocations.put("University Hospital", new CampusLocation(
+                "University Hospital",
+                new LatLng(12.006625, 8.483427),
+                "University Hospital",
+                R.drawable.uni_library));
 
-        campusLocations.put("Medical Center", new CampusLocation(
-                "Medical Center",
-                new LatLng(29.071253, 77.713909),
-                "Campus clinic",
-                R.drawable.medical));
+        campusLocations.put("Faculty of Law", new CampusLocation(
+                "Faculty of Law",
+                new LatLng(12.003914, 8.481198),
+                "Faculty of Law (Northwest University)",
+                R.drawable.f_law));
+
+        campusLocations.put("Convolution Arena", new CampusLocation(
+                "Convolution Arena",
+                new LatLng(12.002583, 8.483720),
+                "Convolution Arena",
+                R.drawable.c_arena));
+
+        campusLocations.put("Tertiary Education Fund", new CampusLocation(
+                "Tertiary Education Fund",
+                new LatLng(12.004256, 8.479994),
+                "Tertiary Education Fund",
+                R.drawable.tertiary_edu));
+
+        campusLocations.put("Hassasim Fura & Poplar Arena", new CampusLocation(
+                "Hassasim Fura & Poplarm Arena",
+                new LatLng(12.005157, 8.478102),
+                "Hassasim Fura & Poplar Arena",
+                R.drawable.has_fura));
+
+        campusLocations.put("Faculty of SMS & Education", new CampusLocation(
+                "Faculty of SMS & Education",
+                new LatLng(12.004103, 8.479549),
+                "Faculty of SMS & Education",
+                R.drawable.f_education));
+
+        campusLocations.put("Senate Building", new CampusLocation(
+                "Senate Building",
+                new LatLng(12.0044098, 8.483361),
+                "Senate Building",
+                R.drawable.senate));
+
+        campusLocations.put("ICAN Theatre", new CampusLocation(
+                "ICAN Theatre",
+                new LatLng(12.002583, 8.480972),
+                "ICAN Theatre",
+                R.drawable.ican_theatre));
+
+        campusLocations.put("University Library", new CampusLocation(
+                "University Library",
+                new LatLng(12.003838, 8.478081),
+                "NWU Library",
+                R.drawable.uni_library));
+
+        campusLocations.put("City Campus - Kofar Nassarawa", new CampusLocation(
+                "City Campus - KOfar Nassarawa",
+                new LatLng(11.991500, 8.531000),
+                "City Campus - KOfar Nassarawa",
+                R.drawable.c_campus));
+
+        campusLocations.put("Main Gate (Inner Campus)", new CampusLocation(
+                "Main Gate (Inner Campus)",
+                new LatLng(12.004439, 8.483416),
+                "Main Gate (Inner Campus)",
+                R.drawable.main_g));
     }
 
+    // New method: fetches real-time device location
+    private void fetchCurrentLocation() {
+        if (ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    LOCATION_PERMISSION_REQUEST_CODE
+            );
+            return;
+        }
+
+        fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null) {
+                campusCenter = new LatLng(location.getLatitude(), location.getLongitude());
+                if (mMap != null) {
+                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(campusCenter, 15f));
+                }
+            } else {
+                Toast.makeText(this,
+                        "Unable to get current location. Please enable GPS.",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    // Handle permission result
     private void setupLocationCallback() {
         locationCallback = new LocationCallback() {
             @Override
@@ -362,13 +450,22 @@ public class MapsActivity extends AppCompatActivity implements
         mMap.getUiSettings().setCompassEnabled(true);
         mMap.setInfoWindowAdapter(this);
 
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED) {
             startLocationUpdates();
+            // Trigger location fetch now that map is ready
+            fetchCurrentLocation();
         } else {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST);
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    LOCATION_PERMISSION_REQUEST);
         }
 
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(campusCenter, 17f));
+        // Only move camera if campusCenter is already set, otherwise fetchCurrentLocation() will do it
+        if (campusCenter != null) {
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(campusCenter, 17f));
+        }
+
         mMap.setOnMapLongClickListener(latLng ->
                 Toast.makeText(this, "Campus: " + latLng.latitude + ", " + latLng.longitude, Toast.LENGTH_LONG).show());
 
@@ -478,10 +575,26 @@ public class MapsActivity extends AppCompatActivity implements
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == LOCATION_PERMISSION_REQUEST && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            startLocationUpdates();
+
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+
+            if (requestCode == LOCATION_PERMISSION_REQUEST) {
+                startLocationUpdates(); // Start live tracking updates
+            }
+
+            if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
+                fetchCurrentLocation(); // Retry fetching current location
+            }
+
+        } else {
+            // Permission denied fallback
+            Toast.makeText(this,
+                    "Location permission denied. Using default center.",
+                    Toast.LENGTH_SHORT).show();
+            campusCenter = new LatLng(12.003028, 8.481306);
         }
     }
 
